@@ -12,4 +12,14 @@ The same for the z. It is also impossible to understand when a new version is co
 
 As a nuget package for Wpf and Prism exist with the version 7.2.x.y I have decided to start with semantic versioning starting from the magic number 8. This is a pure hazard even this is the first version with the version 8.0.0 of .NET.
 
+From the version 8.0.0 of Arc4u we are starting with the classical Semantic versioning. 
+It means x.y.z where:
+=> x is for the major versions (meaning breaking changes).
+=> y is for minor versions (new features & bug fixing).
+=> z is only for bug fixing.
+
+All the dependencies for the frameworks will be set to 6.0.0, 7.0.0 or 8.0.0 meaning that the Sdk installed on your pc or build server will decide which version of the framework will be used!
+
+Hope this is clear now.
+
 
