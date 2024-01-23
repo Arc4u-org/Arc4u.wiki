@@ -23,7 +23,8 @@ This is adding in fact 3 methods:
 * Business.  
 * Technical.  
 * Monitoring.  
-  
+
+When you log with the ILogger implementation, Arc4u is expecting you give the type of the class (context for your logging) by given or the type of your object or the instance of it. So you have ILogger.From(Type) or ILogger.From(object).  
 Business and Technical are returning all the same class: CommonFromLogger with an enum specifying the category (Business or Technical).   
 The CommonFromLogger purposes is to retrieve the type of the object we want refer in the logging. It can be specified explicitly by using the method From<T> or From(type).  
 But most of the time this will be used    
