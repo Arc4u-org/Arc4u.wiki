@@ -66,6 +66,21 @@ Add is adding the key/value and AddIf gives you the capability to add only if a 
   
 AddStackTrace let you add stacktrace as a key.  
   
+Finally we have to say that we want to log the message and this is done by calling the Log() method.  
+So the fluent api logging experience become:  
+* logger.Technical().Debug("Message {key1}", value1).Add(key2, value2)...AddIf(condition x, key x, value x)....Log();  
+There is no restriction regarding the number of Add or AddIf statements.  
+
+The logging provider will receive:  
+* The message  
+* key1, value1  
+* key2, value2
+* key x, value x
+
+## Serilog
+
+
+
 
 
  
