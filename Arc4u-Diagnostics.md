@@ -76,9 +76,19 @@ The logging provider will receive:
 * key1, value1  
 * key2, value2
 * key x, value x
+  
+### IAddPropertiesToLog?
+  
+What is the purpose of the interface? 
+  
+Each time we perform a logging you can have the wish to add some properties on each message.  
+This is the purpose of the interface that you have to register (Arc4u.Diagnostics is expecting this and a default implementation exist in the Arc4u.Standard packege). The default implementation is adding for you the user context so you know who is executing this piece of code.  
 
 ## Serilog
 
+Serilog is one of the best .NET logging library and the Guidance is generating code to use Serilog as a logging provider.  
+The good thing with Serilog is the capability to [Sink](https://github.com/serilog/serilog/wiki/Provided-Sinks) the logging to different providers.  
+It means that Serilog is a provider from .NET point of view but you have to configure at least one sink provider to see you messages.  
 
 
 
