@@ -53,7 +53,14 @@ LogDebug method ends the logging experience and logs the information to the outp
 When using the Debug entry another fluent experience starts and let you enrich your logging by adding extra information.  
 What does it means?  
 When we used the standard .NET logging experience we can use the Log Message Template letting you build a message with variables but also adding the variables as a key/value pair in the message envelope sends to the logging provider you have chosen.  
+Meaning that on your logging product (like Seq for example) you can see the keys/values added to the log entry.  
+This is great and supported by the Arc4u Diagnostics package but there is also another interesting feature in the diagnostics package letting you adding key/value without having to add this in the message template (and then visible in the message).  
   
+The Debug, Information, etc... methods are returning a CommonLoggerProperties class with the following methods:  
+* Add(string key, [int or string or double or bool] value)
+* AddIf(bool, string key, [int or string or double or bool] value)  
+* AddStackTrace(string)  
+
  
 
 
