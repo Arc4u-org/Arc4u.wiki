@@ -27,4 +27,20 @@ This is adding in fact 3 methods to give a context regarding the "kind" or loggi
 * Technical.  
 * Monitoring.  
 
-W
+The class returned from this extension differs from the context. What does it means?  
+If you are using the ILogger interface, the extension method will ask to specify the class (context) the logging is done via the method From managed by the CommonFromLogger class. You can give the type from 3 different way:  
+1. From<T>.  
+2. From(type).  
+3. From(object instance).  
+  
+On the other side, when you are using the ILogger<T>, we know already the context and we don't need to ask the From. This is why the ILoggerExtension class is not returning the CommonFromLogger but directly the CommonMessageLogger class.  
+  
+This class gives you the capability to express the level of message you want to address:  
+1. Debug / LogDebug.  
+2. Information / LogInformation.  
+3. Warning / LogWarning.  
+4. Fatal / LogFatal.  
+5. Error / LogError.  
+6. Exception / LogException. => exception is just same as Error but with the information of the exception!  
+
+So the 
