@@ -60,6 +60,13 @@ The Debug, Information, etc... methods are returning a CommonLoggerProperties cl
 * Add(string key, [int or string or double or bool] value)
 * AddIf(bool, string key, [int or string or double or bool] value)  
 * AddStackTrace(string)  
+* Log()  
+
+Add is adding the key/value and AddIf gives you the capability to add only if a condition is reached.  
+  
+AddStackTrace let you add stacktrace as a key.  
+  
+
 
  
 
