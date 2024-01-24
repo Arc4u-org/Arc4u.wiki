@@ -43,4 +43,12 @@ This class gives you the capability to express the level of message you want to 
 5. Error / LogError.  
 6. Exception / LogException. => exception is just same as Error but with the information of the exception!  
 
-So the 
+So the fluent api let you build this kind of statement: 
+* logger.Technical().From<T>.LogDebug(""); ==> with ILogger.   
+* logger.Technical().LogDebug(""); ==> with ILogger<T>.  
+  
+What is the difference between Debug and LogDebug?  
+LogDebug method ends the logging experience and logs the information to the output defined.  
+  
+
+
