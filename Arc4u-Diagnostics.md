@@ -29,7 +29,7 @@ This is adding in fact 3 methods to give a context regarding the "kind" or loggi
 
 The class returned from this extension differs from the context. What does it means?  
 If you are using the ILogger interface, the extension method will ask to specify the class (context) the logging is done via the method From managed by the CommonFromLogger class. You can give the type from 3 different way:  
-1. From<T>.  
+1. From\<T\>.  
 2. From(type).  
 3. From(object instance).  
   
@@ -45,7 +45,7 @@ This class gives you the capability to express the level of message you want to 
 
 So the fluent api let you build this kind of statement: 
 * logger.Technical().From\<T\>.LogDebug(""); ==> with ILogger.   
-* logger.Technical().LogDebug(""); ==> with ILogger<T>.  
+* logger.Technical().LogDebug(""); ==> with ILogger\<T\>.  
   
 What is the difference between Debug and LogDebug?  
 LogDebug method ends the logging experience and logs the information to the output defined.  
