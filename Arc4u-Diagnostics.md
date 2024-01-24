@@ -50,5 +50,10 @@ So the fluent api let you build this kind of statement:
 What is the difference between Debug and LogDebug?  
 LogDebug method ends the logging experience and logs the information to the output defined.  
   
+When using the Debug entry another fluent experience starts and let you enrich your logging by adding extra information.  
+What does it means?  
+When we used the standard .NET logging experience we can use the Log Message Template letting you build a message with variables but also adding the variables as a key/value pair in the message envelope sends to the logging provider you have chosen.  
+  
+ 
 
 
