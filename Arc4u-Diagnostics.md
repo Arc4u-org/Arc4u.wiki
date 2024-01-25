@@ -10,6 +10,10 @@ What is in this package?
 
 The target of the Logging model in Arc4u is to enrich the current .NET framework capability via a fluent Api modelized like this:
 
+```mermaid
+---
+title: Arc4u Fluent Api
+---
 stateDiagram
     direction LR
     [*] --> ILogger
@@ -62,6 +66,7 @@ stateDiagram
     CommonLoggerProperties  --> Log
   
     Log --> [*]
+```
   
 When we create a business application we have different categories of information:  
 * Business information.
