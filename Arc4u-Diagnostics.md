@@ -7,6 +7,61 @@ As in all the packages available in Arc4u the purpose is not to implement what e
 What is in this package?
   
 # Logging.
+
+The target of the Logging model in Arc4u is to enrich the current .NET framework capability via a fluent Api modelized like this:
+
+stateDiagram
+    direction LR
+    [*] --> ILogger
+    ILogger --> ILoggerExtension
+    ILoggerExtension --> Technical
+    ILoggerExtension --> Business
+    ILoggerExtension --> Monitoring
+    Technical --> CommonFromLogger
+    Business --> CommonFromLogger
+    CommonFromLogger --> From<<T>>
+    CommonFromLogger --> From(type)
+    CommonFromLogger --> From(object)
+    From<<T>> --> CommonMessageLogger
+    From(type) --> CommonMessageLogger
+    From(object) --> CommonMessageLogger
+    CommonMessageLogger --> Debug
+    CommonMessageLogger --> Information
+    CommonMessageLogger --> Warning
+    CommonMessageLogger --> Fatal
+    CommonMessageLogger --> Exception
+    CommonMessageLogger --> LogDebug
+    CommonMessageLogger --> LogInformation
+    CommonMessageLogger --> LogWarning
+    CommonMessageLogger --> LogFatal
+    CommonMessageLogger --> LogException
+
+    LogDebug --> Log
+    LogInformation --> Log
+    LogWarning --> Log
+    LogFatal --> Log
+    LogException --> Log
+
+    Debug --> CommonLoggerProperties 
+    Information --> CommonLoggerProperties 
+    Warning --> CommonLoggerProperties 
+    Fatal --> CommonLoggerProperties 
+    Exception --> CommonLoggerProperties 
+
+    CommonLoggerProperties --> Add()
+    CommonLoggerProperties --> AddIf()
+    CommonLoggerProperties --> AddStacktrace
+
+    Add() --> CommonLoggerProperties
+    AddIf() --> CommonLoggerProperties
+
+    Add() --> Log
+    AddIf() --> Log
+    AddStacktrace --> Log
+
+    CommonLoggerProperties  --> Log
+  
+    Log --> [*]
   
 When we create a business application we have different categories of information:  
 * Business information.
