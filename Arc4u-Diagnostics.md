@@ -21,6 +21,14 @@ stateDiagram
     ILoggerExtension --> Technical
     ILoggerExtension --> Business
     ILoggerExtension --> Monitoring
+    
+    [*] --> ILogger<<>>
+    ILogger<<>> --> ILoggerExtension
+    
+    ILoggerExtension --> Technical<<>>
+    ILoggerExtension --> Business<<>>
+    ILoggerExtension --> Monitoring<<>>
+
     Technical --> CommonFromLogger
     Business --> CommonFromLogger
     CommonFromLogger --> From<<T>>
@@ -29,6 +37,11 @@ stateDiagram
     From<<T>> --> CommonMessageLogger
     From(type) --> CommonMessageLogger
     From(object) --> CommonMessageLogger
+
+    Technical<<>> --> CommonMessageLogger
+    Business<<>> --> CommonMessageLogger
+    Monitoring<<>> --> CommonMessageLogger
+
     CommonMessageLogger --> Debug
     CommonMessageLogger --> Information
     CommonMessageLogger --> Warning
