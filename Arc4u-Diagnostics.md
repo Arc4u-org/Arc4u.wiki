@@ -155,7 +155,7 @@ The logging provider will receive:
 What is the purpose of the interface? 
   
 Each time we perform a logging you can have the wish to add some properties on each message.  
-This is the purpose of the interface that you have to register (Arc4u.Diagnostics is expecting this and a default implementation exist in the Arc4u.Standard packege). The default implementation is adding for you the user context so you know who is executing this piece of code.  
+This is the purpose of the interface that you have to register (Arc4u.Diagnostics is expecting this and a default implementation exist in the Arc4u.Standard package). The default implementation is adding for you the user context so you know who is executing this piece of code.  
 
 ## Serilog
 
