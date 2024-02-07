@@ -131,7 +131,7 @@ This is great and supported by the Arc4u Diagnostics package but there is also a
   
 The Debug, Information, etc... methods are returning a CommonLoggerProperties class with the following methods:  
 * Add(string key, [int or string or double or bool] value)
-* AddIf(bool, string key, [int or string or double or bool] value)  
+* AddIf(bool, string key, Func\<[int or string or double or bool]\> value)  
 * AddStackTrace(string)  
 * Log()  
 
