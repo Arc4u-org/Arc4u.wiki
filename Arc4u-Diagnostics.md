@@ -31,10 +31,10 @@ stateDiagram
 
     Technical --> CommonFromLogger
     Business --> CommonFromLogger
-    CommonFromLogger --> From<<T>>
+    CommonFromLogger --> From\<T\>
     CommonFromLogger --> From(type)
     CommonFromLogger --> From(object)
-    From<<T>> --> CommonMessageLogger
+    From\<T\> --> CommonMessageLogger
     From(type) --> CommonMessageLogger
     From(object) --> CommonMessageLogger
 
