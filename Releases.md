@@ -10,3 +10,14 @@ What's new:
 * The ActivityId used is now moved from the AppPrincipal to IApplicationContext implementation.
 * Refactoring of the RootCertificateExtractor for gRPC scenario.
 * Do not use directly in the code the X509CertificateLoader but the interface one: IX509CertificateLoader.
+
+# Arc4u 8.2.0-preview22
+
+What's new:
+* Update to the latest nuget packages.  
+    * System.IdentityModel.Tokens.Jwt => CVE-2024-21319 Moderate severity.
+    * Microsoft.Identity.Client => CVE-2024-27086 Low severity, CVE-2024-27086 Low severity  
+* Add extension methods to ease the usage of FluentResults.
+* Add extension methods to return from a FluentResult the corresponding Http result: Ok, NoContent, HttpProblemDetails, HttpValidationProblemDetails and Created (with or no location url). 
+
+
