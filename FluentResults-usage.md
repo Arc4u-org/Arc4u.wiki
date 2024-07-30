@@ -1,14 +1,12 @@
 # Using FluentResults with Arc4u!
 
-In modern development the way to code the logic is changinfg from happy path + exception to Result and exceptions only when something non predictable arose (like a network issue).  
-Basically the result is an object that have 2 states: Ok or not OK.  
-Arc4u is using [FluentResults](https://github.com/altmann/FluentResults) to manage this.  
->So what Arc4u is adding to this existing concept?
+In modern development, the approach to coding logic is shifting from the ‘happy path + exception’ model to a ‘Result and exceptions’ model. Exceptions are used only when something unpredictable occurs, such as a network issue. Essentially, the ‘Result’ is an object that can have two states: Ok or Not Ok. Arc4u uses [FluentResults](https://github.com/altmann/FluentResults) to manage this.
 
-The problem with Result is from my opinion the extra number of if/else statements in our code to handle each time if method used IsSuccess or IsFailed. And when the result is Ok, we can have to test if the value is null or not.  
-I start to realize that a common scenario becomes long to implement and less readable.  
+So, what additional value does Arc4u bring to this existing concept?
 
-I was then adding extension methods to Result or Result\<T> to be more concentrated on the business implementation in a fluent way.
+In my opinion, the issue with ‘Result’ is the additional number of if/else statements in our code to handle each instance of the ‘IsSuccess’ or ‘IsFailed’ methods. Moreover, when the result is ‘Ok’, we may need to test whether the value is null or not. I began to notice that a common scenario was becoming lengthy to implement and less readable.
+
+To address this, I started adding extension methods to ‘Result’ or ‘Result<T>’. This allows us to focus more on the business implementation in a fluent manner.
 
 ## Result extension methods.
 
@@ -53,7 +51,10 @@ await db.SaveAsync(...)
 
 ```
 
-The 
+This pattern provides better code readability in terms of what is expected in the case where the code executes correctly or not.  
+The LogIfFailed method clearly indicates that errors will be logged in the logging system.  
+The OnFailed and OnFailedAsync APIs receive a collection of errors (of type IError) as parameter, so the code can act according to these errors.
+
 
 ## With Result\<T>?
 
@@ -76,7 +77,7 @@ await db.CreateAsync(...)
         {
             // Do what you need synchronously when the result is a success but the data is null.
         })
-        .OnSuccessNullAsync(() =>
+        .OnSuccessNullAsync(async () =>
         {
             // Do what you need asynchronously when the result is a success but the data is null.
         })
@@ -84,7 +85,7 @@ await db.CreateAsync(...)
         {
             // Do what you need synchronously when the result is a success but the data is not null.
         })
-        .OnSuccessNotNullAsync((entity) =>
+        .OnSuccessNotNullAsync(async (entity) =>
         {
             // Do what you need asynchronously when the result is a success but the data is not null.
         })                
@@ -116,9 +117,38 @@ Another concept added by Arc4u is the [ValidationError](https://github.com/GFlis
 
 This will be used to report another implementation of the RFC 7807 but containing a specific collection of Errors.
 
-# HttpResult, IResult extension methods.
+## Implementation detail.
 
-To continue on the same idea, based on the result concept, other fluent extension methods have beed added to Arc4u to ease the return of the corresponding HttpResult like: Ok, Ok<T>, Create<T>, NoContent, HttpProblemDetail or HttpValidationProblemDetail.
+The fluent api is built by returning the original result! Meaning that when you use OnSucess(() => ) for example you don't have the capability to change the result on the fly.  
+This is done by purpose to avoid unexpected behavior between what you expect when reading the code and what you run.  
+This means that if you create a method returning a result and the code is itself chaining OnSuccess and OnFailed methods, the question can be how I can handle the final result of the method?  
 
-## Syntax
+```csharp
+
+Task<Result> DoSomethingAsync()
+{
+    // If no problem arose, the result is fine.
+    Result result = Result.Ok();
+    await db.CreateAsync(...)
+            .OnSuccess((entity) =>
+            {   
+                // entity can be null here. Only IsSuccess is checked to go here.      
+                // do next logic synchronously with maybe other results...
+            })               
+            .LogIfFailed()
+            .OnFailed( _ =>
+            {
+                // Report a ProblemDetails to the user of the Api...
+==>            }, result).ConfigureAwait(false);
+
+    return result;
+}
+```
+
+The OnFailed[Async] methods can be populated by a globalResult, where errors are automatically added to the result’s error collection. 
+This means that result.IsSuccess will be false.  
+I have not yet found a better way to manage this. Please feel free to start a discussion if you have a better approach.  
+
+  
+I hope this concept will help you better organize your implementation logic!
 
