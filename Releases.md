@@ -11,7 +11,7 @@ What's new:
 * Refactoring of the RootCertificateExtractor for gRPC scenario.
 * Do not use directly in the code the X509CertificateLoader but the interface one: IX509CertificateLoader.
 
-# Arc4u 8.2.0-preview29
+# Arc4u 8.2.0
 
 ## What's new:
 * Added extension methods to ease the usage of FluentResults.
@@ -21,6 +21,7 @@ What's new:
 * Updated to the latest NuGet packages:
     * System.IdentityModel.Tokens.Jwt => CVE-2024-21319 Moderate severity.
     * Microsoft.Identity.Client => CVE-2024-27086 Low severity, CVE-2024-27086 Low severity.
+    * System.Text.Json => 8.0.4
 * Capability to encrypt and decrypt long text (> 62 characters).
 * Capability to disable the Audience check for OpenId and OAuth2 scenarios.
   * ValidateAudience can be set in the application settings file to false or true; the default is true.
