@@ -32,4 +32,33 @@ What's new:
 * Scopes: In 8.1.0, when adding OIDC configuration, the 2 default scopes are added by default: openid and offline_access.
   > **Now you have to add them manually.** The objective is to not be blocked if your identity provider is rejecting a specific scope (openid and/or offline_access).
 
+# Arc4u 8.2.1
 
+This minor version is fixing an issue regarding k8s deployment and end of tls commnication.
+When a service is performing an OpenID Connect authentication aspnet core is taking the protocol used to connect it.
+In k8s, often the tls communication is ended at the level of the ingress layer.
+
+## What's touched:
+During the OpenID Connect authentication an OpenIdConnectEvents is generated, Arc4u has its own implementation of the event: StandardOpenIdConnectEvents.
+
+The change now will force an https request to the authority even if the protocol is http. There is one exception where this is allowed and this is for http://localhost.
+
+```csharp
+
+    [GeneratedRegex(@"\b(?:http:\/\/localhost|https:\/\/)\b", RegexOptions.IgnoreCase)]
+    public static partial Regex HttpRegex();
+
+    public override Task RedirectToIdentityProvider(RedirectContext context)
+    {
+        // force https for redirect uri but for localhost.
+        if (!HttpRegex().IsMatch(context.ProtocolMessage.RedirectUri))
+        {
+            context.ProtocolMessage.RedirectUri = context.ProtocolMessage.RedirectUri.Replace("http://", "https://");
+        }
+
+        // Has been introduced for AzureAD => works also for Keykloack.
+        context.ProtocolMessage.State = Guid.NewGuid().ToString();
+        return base.RedirectToIdentityProvider(context);
+    }
+
+````
