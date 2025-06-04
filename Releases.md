@@ -145,3 +145,8 @@ The Arc4u framework has undergone a major modernization and cleanup initiative. 
 | Microsoft.AspNetCore.Authorization | 8.0.0 → 9.0.0 |
 | Dapr.Client | 1.13.1 (still current) |
 
+# Arc4u 8.3.1
+
+Fix issue regarding MetaDataAddress.
+Previously, the code directly accessed oidcOptions.DefaultAuthority.MetaDataAddress to check for nullability. This approach was problematic because the MetaDataAddress might not have been properly initialized or derived from the DefaultAuthority URL in certain scenarios.
+
