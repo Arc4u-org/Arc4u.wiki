@@ -62,3 +62,85 @@ The change now will force an https request to the authority even if the protocol
     }
 
 ````
+
+# Arc4u 8.3.0
+
+The Arc4u framework has undergone a major modernization and cleanup initiative. Key themes include:
+
+- ✅ **Migration to .NET 9.0**  
+- 📦 **Package upgrades** and dependency alignment  
+- ⚙️ **CI/CD modernization** with updated GitHub Actions  
+- 🧪 **Improved validation handling** and **unit test coverage**  
+- 🧼 **Code quality refactoring** across logging, caching, DI, and controller logic  
+- 🔐 **Security & configuration enhancements**
+
+---
+
+## 📌 Pull Requests Implemented
+
+| PR | Title | Author |
+|----|-------|--------|
+| #151 | Create the `IAuditEntity<TAuditedBy, TAuditedOn>` interface | @fred2u |
+| #146 | Add retry mechanism to `CredentialTokenProvider` | @vvdb-architecture |
+| #147 | Update `BlazorController` for new auth model | @vvdb-architecture |
+| #148 | Add warning for zero-size storage limits | @vvdb-architecture |
+| #145 | Major refactor: remove `.Standard`, DI cleanup, AOT prep | @fred2u, @Gilles Flisch |
+
+---
+
+## 🧬 Notable Commits
+
+| Hash | Description | Author | Date |
+|------|-------------|--------|------|
+| `30f9ad8` | Fix unit tests for `ValidationProblemDetails` | @Gilles Flisch | 2025-05-03 |
+| `82e9904` | Use stringified `Severity` for grouped validation errors | @Gilles Flisch | 2025-05-03 |
+| `8b487d3` | Upgrade to latest .NET SDK | @Gilles Flisch | 2025-02-15 |
+| `dfb663e` | Update `upload-artifact` to v4 | @Gilles Flisch | 2025-02-15 |
+| `45f23fa` | Migrate `checkout@v3` to `checkout@v4` | @Gilles Flisch | 2025-02-15 |
+| `9e97ab1` | Switch to `Sonar.Token` usage | @Gilles Flisch | 2024-11-17 |
+| `4526c5d` | Add .NET 9.0 support | @Gilles Flisch | 2024-11-14 |
+| `25b564d` | Remove all `#net6` references | @Gilles Flisch | 2024-11-14 |
+| `94fbc23` | Refactor logging, dependency model, cleanup tests | @fred2u, @Gilles Flisch | 2025-02-14 |
+
+---
+
+## 🛠️ Technical Improvements
+
+### 🧪 Testing
+- Added & refactored unit tests for `ValidationProblemDetails`
+- Cleaned obsolete warnings in test projects
+- Improved test isolation by removing legacy fixtures
+
+### ✅ Validation
+- Grouped validation errors by `Severity` instead of `Code`
+- Enhanced formatting of `ValidationProblemDetails`
+- Added implicit conversions for streamlined Result usage
+
+### 🔄 Dependency Injection
+- Simplified and modernized DI adapters
+- Added registration tooling using `[Export]` attributes
+- Dropped legacy `.Standard` patterns in favor of clearer separation
+
+### 💾 Caching
+- Improved `DaprCache` and `MemoryCache` with:
+  - Culture-aware TTL
+  - Nullable support
+  - Better error diagnostics
+
+### 🧼 Cleanup & Refactor
+- Removed `.NET 6.0` framework targets
+- Cleaned unused projects, deprecated attributes, and dead code
+- Renamed and consolidated SDK projects
+
+---
+
+## 🔍 Framework & Package Updates
+
+| Package | From → To |
+|---------|-----------|
+| .NET SDK | 8.0 → 9.0 |
+| System.Text.Json | 8.0.5 → 9.0.0 |
+| Microsoft.Extensions.Hosting | 8.0.1 → 9.0.0 |
+| Microsoft.AspNetCore.Authorization | 8.0.0 → 9.0.0 |
+| Dapr.Client | 1.13.1 (still current) |
+
