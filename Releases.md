@@ -89,22 +89,6 @@ The Arc4u framework has undergone a major modernization and cleanup initiative. 
 
 ---
 
-## 🧬 Notable Commits
-
-| Hash | Description | Author | Date |
-|------|-------------|--------|------|
-| `30f9ad8` | Fix unit tests for `ValidationProblemDetails` | @Gilles Flisch | 2025-05-03 |
-| `82e9904` | Use stringified `Severity` for grouped validation errors | @Gilles Flisch | 2025-05-03 |
-| `8b487d3` | Upgrade to latest .NET SDK | @Gilles Flisch | 2025-02-15 |
-| `dfb663e` | Update `upload-artifact` to v4 | @Gilles Flisch | 2025-02-15 |
-| `45f23fa` | Migrate `checkout@v3` to `checkout@v4` | @Gilles Flisch | 2025-02-15 |
-| `9e97ab1` | Switch to `Sonar.Token` usage | @Gilles Flisch | 2024-11-17 |
-| `4526c5d` | Add .NET 9.0 support | @Gilles Flisch | 2024-11-14 |
-| `25b564d` | Remove all `#net6` references | @Gilles Flisch | 2024-11-14 |
-| `94fbc23` | Refactor logging, dependency model, cleanup tests | @fred2u, @Gilles Flisch | 2025-02-14 |
-
----
-
 ## 🛠️ Technical Improvements
 
 ### 🧪 Testing
@@ -149,4 +133,125 @@ The Arc4u framework has undergone a major modernization and cleanup initiative. 
 
 Fix issue regarding MetaDataAddress.
 Previously, the code directly accessed oidcOptions.DefaultAuthority.MetaDataAddress to check for nullability. This approach was problematic because the MetaDataAddress might not have been properly initialized or derived from the DefaultAuthority URL in certain scenarios.
+
+# Arc4u 8.3.2
+
+The recent changes focus on:
+
+- ✅ Strengthening **authentication and token management**
+- 🔐 Enhancing **OIDC validation and refresh token flow**
+- 🧼 Refactoring core utility classes like `Bound<T>`, `Interval<T>`, and `Period`
+- ⚙️ Improving **logging**, **configuration options**, and **claims filtering**
+- 🚀 Supporting **Minimal APIs** and refining **gRPC interceptors**
+- 🧪 Expanding and updating **unit test coverage**
+
+---
+
+## 🚀 Implemented Features & Key Changes
+
+### 🔐 Authentication & Authorization Enhancements
+
+#### OIDC Token Validation
+- Added **audience and authority validation** in `TokenResponseReceived`
+- Failures now yield more explicit error messages
+
+#### Refresh Token Management
+- Introduced `RefreshTokenLifetime` (default: 90 days) in:
+  - `OidcAuthenticationOptions`
+  - `OidcAuthenticationSectionOptions`
+- Standardized token expiration logic in `StandardCookieEvents` and `RefreshTokenProvider`
+- Refactored `ITokenRefreshProvider`, `OidcTokenProvider`, and `RefreshTokenProvider` for clarity
+
+#### Bearer Token Handling
+- Removed generic error descriptions in `StandardBearerEvents` challenge flow for clearer failure messages
+
+#### Cookie Authentication Events
+- Enhanced logging
+- Removed redundant logic during token refresh and principal rejection
+
+#### OpenID Connect Events
+- `StandardOpenIdConnectEvents` now leverages `IOptionsMonitor`
+- Improved error messages for `OnRemoteFailure`
+
+---
+
+### 🪪 Claims Transformation & Filtering
+
+- Configurable:
+  - `tokenExpirationClaimType`
+  - `ClaimsToExclude` via `ClaimsFillerOptions`
+- `AddClaimsFillerExtension` now:
+  - Includes `DefaultClaimsToExclude`
+  - Validates new options and supports fallback to OpenID settings
+- `OpenIdBearerInjectorMiddleware` updates `ClaimsIdentity.BootstrapContext`
+
+---
+
+### 🔗 gRPC Interceptors
+
+#### AuthorizationInterceptor
+- Removed dependency on deprecated `GrpcMethodInfo` and `ServiceAspectAttribute`
+
+#### OAuth2Interceptor
+- Improved token injection logic based on `AuthenticationType` and current identity
+
+---
+
+### 📊 Logging & Monitoring
+
+- `LogMonitoringTimeElapsedMiddleware` now supports **Minimal APIs** by dynamically resolving `MethodInfo` from endpoint metadata
+
+---
+
+### 🧰 Core Utilities & Data Structures
+
+#### `Bound<T>`
+- Improved nullability and internal API safety
+- Setters for `Type`, `Direction`, `Value` made internal
+- Enhanced `ToString()` for null values (`Bound.Infinity`)
+- Simplified `GetHashCode()`
+- Improved `CompareTo()` with proper infinity/null checks
+- `InitializeBounds` and `InitializeEnumBounds` now handle nullable edge cases
+
+#### `Interval<T>`
+- Simplified `GetHashCode()`
+
+#### `Period`
+- Updated `ToString()` formatting for bound values
+
+---
+
+### ✅ Unit Testing
+
+#### New Test Suites
+- `ClaimsFillerOptionsTests.cs`
+- `IntervalTests.cs`
+- `PeriodTest.cs`
+
+#### Enhancements
+- Added validation test for `OidcAuthenticationSectionOptions` loading in `AuthenticationOptionsTests.cs`
+
+---
+
+### 🖼️ Blazor
+
+- In `BlazorMsalTokenProvider`, removed premature null check on `_applicationContext.Principal` for improved stability
+
+---
+
+## 📌 Pull Requests Implemented
+
+| PR | Title | Author |
+|----|-------|--------|
+| #151 | Add `IAuditEntity<TAuditedBy, TAuditedOn>` interface | @fred2u |
+| #146 | Add retry mechanism for STS token access | @vvdb-architecture |
+| #147 | Update BlazorController for new auth config | @vvdb-architecture |
+| #148 | Add warning for zero-size storage limits | @vvdb-architecture |
+| #145 | Major DI and performance refactor; remove `.Standard` | @fred2u, @Gilles Flisch |
+
+
+
+
+
+
 
