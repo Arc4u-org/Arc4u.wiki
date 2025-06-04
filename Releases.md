@@ -68,6 +68,7 @@ The change now will force an https request to the authority even if the protocol
 The Arc4u framework has undergone a major modernization and cleanup initiative. Key themes include:
 
 - ✅ **Migration to .NET 9.0**  
+- ❌ **Removed `.NET 6.0` framework targets**
 - 📦 **Package upgrades** and dependency alignment  
 - ⚙️ **CI/CD modernization** with updated GitHub Actions  
 - 🧪 **Improved validation handling** and **unit test coverage**  
