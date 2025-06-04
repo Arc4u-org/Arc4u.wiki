@@ -237,18 +237,6 @@ The recent changes focus on:
 
 - In `BlazorMsalTokenProvider`, removed premature null check on `_applicationContext.Principal` for improved stability
 
----
-
-## 📌 Pull Requests Implemented
-
-| PR | Title | Author |
-|----|-------|--------|
-| #151 | Add `IAuditEntity<TAuditedBy, TAuditedOn>` interface | @fred2u |
-| #146 | Add retry mechanism for STS token access | @vvdb-architecture |
-| #147 | Update BlazorController for new auth config | @vvdb-architecture |
-| #148 | Add warning for zero-size storage limits | @vvdb-architecture |
-| #145 | Major DI and performance refactor; remove `.Standard` | @fred2u, @Gilles Flisch |
-
 
 
 
