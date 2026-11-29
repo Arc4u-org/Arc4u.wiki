@@ -1,6 +1,6 @@
 # Arc4u wiki
 
-The Arc4u documentation has moved to **https://arc4u-org.github.io/Arc4u/**.
+The Arc4u documentation has moved to **https://docs.arc4u.net/**.
 
 ## StatusCodes
 
